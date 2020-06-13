@@ -1,0 +1,1 @@
+Currently Well Ping supports the following types of question (and answers):
