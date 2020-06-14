@@ -167,7 +167,7 @@ Answer example:
 ```
 
 ## `MultipleText`
-A question where the user can enter text in `max` text fields. If `maxMinus` is set, only ``max - "the answer value from the question with ID `maxMinus`"`` text fields will be shown.
+A question where the user can enter text in `max` text fields. If `maxMinus` is set, only ``max - "the answer value from the question with ID `maxMinus`"`` text fields will be shown. If `placeholder` is set, each textfield has the placeholder `placeholder`.
 
 For each text field, the value will be stored with an ID `eachId`. The ``"[__`indexName`__]"`` part of the `eachId` will be replaced by an index.
 
@@ -214,6 +214,7 @@ Question example:
 	"eachId": "Rel_[__INDEX__]",
 	"type": "multipleText",
 	"question": "How would you best describe your relationship to the people you had an interaction with?",
+	"placeholder": "Select a category...",
 	"choices": [
 		{ "key": "friend", "value": "Friend" },
 		{ "key": "coworker", "value": "Co-worker" },
