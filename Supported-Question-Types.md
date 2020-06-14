@@ -185,6 +185,8 @@ For each text field, the value will be stored with an ID `eachId`. The ``"[__`in
 
 If `choices` (`"NAMES"` or `{ key: string; value: string }[]`) is set, a dropdown menu containing suggested values based on what has been entered so far will be shown to user (`id` here is for internally usages, and only `value` appears on screen and in the answer data).
 
+If `choices` is set and `forceChoice` is `true`, then the user will not be allowed to enter values other than those from the list. If `choices` is not set, `forceChoice` is ignored.
+
 If `repeatedItemStartId` is set, for each text field that is non-empty, the user will go to `repeatedItemStartId` and continues until a question's `next` is `null`, and then goes back to `repeatedItemStartId` again. For example, if there are three text fields with values, then the user will cycle through questions started with the question with ID `repeatedItemStartId` three times. After that, the user will go to the question with ID `next`.
 
 If `repeatedItemStartId` is set, `variableName` could also be set. In all repeated questions that the user go through (from `repeatedItemStartId`), the ``"[__`indexName`__]"`` and ``"[__`variableName`__]"`` in these questions' content (e.g., question string, question ID, slider label, etc. - If you find that text is not replaced when they should be, contact the developer) will be replaced by this cycle's index and the corresponding actual value the user entered respectively.
@@ -224,6 +226,7 @@ Question example:
 		{ "key": "stranger", "value": "Stranger" },
 		{ "key": "other", "value": "Other" }
 	],
+	"forceChoice": true,
 	"max": 3,
 	"variableName": "TARGET_CATEGORY",
 	"indexName": "INDEX",
