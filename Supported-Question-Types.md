@@ -41,11 +41,11 @@ Answer example:
 ```
 
 ## `ChoicesWithSingleAnswer` & `ChoicesWithMultipleAnswers`
-A multiple choice question with `choices` (`{ choiceId: choiceString }`) that displays a list of choices (where `choiceId` is the string that represents the ID of a particular choice, and `choiceString` is the string that displays on the screen for that choice).
+A multiple choice question with `choices` (`{ key: string; value: string }[]`) that displays a list of choices (where `key` is a string that represents the ID of a particular choice, and `value` is a string that displays on the screen for that choice).
 
 For `ChoicesWithSingleAnswer`, the user can only select one answer. For `ChoicesWithMultipleAnswers`, the user can select multiple answers.
 
-If `randomizeChoicesOrder` is set to true, the order of the choices will be randomized. If `randomizeExceptForChoiceIds` (an array of choice IDs) is also set, the randomization process will exclude choices with ID listed in `randomizeExceptForChoiceIds`, and these choices will always be placed at the bottom, after all other randomized choices (TODO: currently there is no guarantee how multiple `randomizeExceptForChoiceIds` will be ordered).
+If `randomizeChoicesOrder` is set to true, the order of the choices will be randomized. If `randomizeExceptForChoiceIds` (an array of choice IDs) is also set, the randomization process will exclude choices with ID listed in `randomizeExceptForChoiceIds`, and these choices will always be placed at the bottom in the order in `choices`, after all other randomized choices.
 
 If `specialCasesStartId` (`{ choiceId: questionId }`) is present, when the user selects a particular `choiceId`, they will go to the specific `questionId` next (instead of the question's `next`). Notice that `choiceId` can also be `"_pna"`, in which case the user will go to the specific `questionId` next if they prefer not to answer this question.
 
@@ -59,15 +59,15 @@ Question example:
 	"id": "Stressor",
 	"type": "choicesWithSingleAnswer",
 	"question": "Which of the following best categorizes the PRIMARY stress you are experiencing?",
-	"choices": {
-		"academic": "Academic",
-		"social": "Social/relationship",
-		"mental": "Mental health",
-		"physical": "Physical health",
-		"financial": "Financial",
-		"noStress": "Not experiencing stress",
-		"other": "Other"
-	},
+	"choices": [
+		{ "key": "academic", "value": "Academic" },
+		{ "key": "social", "value": "Social/relationship" },
+		{ "key": "mental", "value": "Mental health" },
+		{ "key": "physical", "value": "Physical health" },
+		{ "key": "financial", "value": "Financial" },
+		{ "key": "noStress", "value": "Not experiencing stress" },
+		{ "key": "other", "value": "Other" }
+	],
 	"specialCasesStartId": {
 		// If the user selects `"noStress"` or prefers not to answer, they will go the the question with ID `"Act"` next (instead of `"StressorCope"`).
 		"noStress": "Act",
@@ -101,13 +101,13 @@ Question example:
 	"id": "StressorCope",
 	"type": "choicesWithMultipleAnswers",
 	"question": "Which of the following have you done in response your {PREV:Stressor} stress? Please select all that apply.",
-	"choices": {
-		"think": "I thought extensively about the causes / consequences",
-		"noThink": "I tried not to think about it",
-		"brightSide": "I thought about the bright side",
-		"improve": "I thought about how to improve the situation",
-		"other": "Other"
-	},
+	"choices": [
+		{ "key": "think", "value": "I thought extensively about the causes / consequences" },
+		{ "key": "noThink", "value": "I tried not to think about it" },
+		{ "key": "brightSide", "value": "I thought about the bright side" },
+		{ "key": "improve", "value": "I thought about how to improve the situation" },
+		{ "key": "other", "value": "Other" }
+	],
 	"randomizeChoicesOrder": true,
 	"randomizeExceptForChoiceIds": ["other"],
 	"next": "StressorDisclosure"
@@ -183,7 +183,7 @@ For each text field, the value will be stored with an ID `eachId`. The ``"[__`in
 > }
 > ```
 
-If `choices` (`"NAMES"` or `{ id: value }`) is set, a dropdown menu containing suggested values based on what has been entered so far will be shown to user (`id` here is for internally usages, and only `value` appears on screen and in the answer data).
+If `choices` (`"NAMES"` or `{ key: string; value: string }[]`) is set, a dropdown menu containing suggested values based on what has been entered so far will be shown to user (`id` here is for internally usages, and only `value` appears on screen and in the answer data).
 
 If `repeatedItemStartId` is set, for each text field that is non-empty, the user will go to `repeatedItemStartId` and continues until a question's `next` is `null`, and then goes back to `repeatedItemStartId` again. For example, if there are three text fields with values, then the user will cycle through questions started with the question with ID `repeatedItemStartId` three times. After that, the user will go to the question with ID `next`.
 
@@ -214,15 +214,15 @@ Question example:
 	"eachId": "Rel_[__INDEX__]",
 	"type": "multipleText",
 	"question": "How would you best describe your relationship to the people you had an interaction with?",
-	"choices": {
-		"friend": "Friend",
-		"coworker": "Co-worker",
-		"parent": "Parent",
-		"relative": "Sibling / other relative",
-		"partner": "Significant other",
-		"stranger": "Stranger",
-		"other": "Other"
-	},
+	"choices": [
+		{ "key": "friend", "value": "Friend" },
+		{ "key": "coworker", "value": "Co-worker" },
+		{ "key": "parent", "value": "Parent" },
+		{ "key": "relative", "value": "Sibling / other relative" },
+		{ "key": "partner", "value": "Significant other" },
+		{ "key": "stranger", "value": "Stranger" },
+		{ "key": "other", "value": "Other" }
+	],
 	"max": 3,
 	"variableName": "TARGET_CATEGORY",
 	"indexName": "INDEX",
