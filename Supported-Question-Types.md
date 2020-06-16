@@ -11,7 +11,7 @@ Currently Well Ping supports the following types of question (and answers):
 - [`BranchWithRelativeComparison`](#branchwithrelativecomparison)
 
 ## `Slider`
-A slider with value from 0 to 100, with the leftmost side labeled `slider[0]` and the rightmost side labeled `slider[1]`. The default value on the slider is `defaultValue` (or 50 if not set). If `defaultValueFromQuestionId` is set to another `QuestionId`, the default value will be set to the answer value from that question (if the user did not answer that question, the `defaultValue` (or 50 if not set) of that question will be used). If `defaultValue` and `defaultValueFromQuestionId` are both set, `defaultValue` is ignored.
+A slider with value from 0 to 100, with the leftmost side labeled `slider[0]` and the rightmost side labeled `slider[1]`. The default value on the slider is `defaultValue` (or 50 if not set). If `defaultValueFromQuestionId` is set to another `QuestionId`, the default value will be set to the answer value from that question (if the user did not answer that question, the `defaultValue` (or 50 if not set) of that question will be used). If `defaultValue` and `defaultValueFromQuestionId` are both set, `defaultValue` is ignored (but `defaultValue` will be used if another question references this question as `defaultValueFromQuestionId`).
 
 - Question type ref: `interface SliderQuestion`
 - Answer type ref: `interface SliderAnswer`
