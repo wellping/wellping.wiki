@@ -212,7 +212,6 @@ Question example:
 ```json
 "SocInteraction_Relationships": {
 	"id": "SocInteraction_Relationships",
-	"eachId": "Rel_[__INDEX__]",
 	"type": "multipleText",
 	"question": "How would you best describe your relationship to the people you had an interaction with?",
 	"placeholder": "Select a category...",
