@@ -169,17 +169,16 @@ Answer example:
 ## `MultipleText`
 A question where the user can enter text in `max` text fields. If `maxMinus` is set, only ``max - "the answer value from the question with ID `maxMinus`"`` text fields will be shown. If `placeholder` is set, each textfield has the placeholder `placeholder`.
 
-For each text field, the value will be stored with an ID `eachId`. The ``"[__`indexName`__]"`` part of the `eachId` will be replaced by an index.
+The text fields will be stored as an array of strings.
 
-> For example, if `eachId` is `"User[__INDEX__]Name"`, `eachId` is `"INDEX"`, and the user enters two values, then the `"data"` field in the answer data will look like this: (See "Question example" and "Answer example" below for more examples)
+> For example, if the user enters two values, then the `"data"` field in the answer data will look like this: (See "Question example" and "Answer example" below for more examples)
 >
 > ```json
 > "data": {
-> 	"count": 2,
-> 	"values": {
-> 		"User1Name": "Alice",
-> 		"User2Name": "Bob"
-> 	}
+> 	"values": [
+> 		"Alice",
+> 		"Bob"
+> 	]
 > }
 > ```
 
